@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.reversteam.connectorfix.mixin",
+  "refmap": "connectorfix.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SimpleCraftingRecipeSerializerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

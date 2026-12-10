@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="connectorfix"
+version="${version}"
+displayName="Connector Fix"
+authors="ReversTeam"
+description='''Corrects recipe steralization inside of the connector mod! (hopefully)'''
+
+[[dependencies.connectorfix]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.connectorfix]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

@@ -1,0 +1,61 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+group = 'net.reversteam.connectorfix'
+version = '1.0.0'
+
+base {
+    archivesName = 'connectorfix-forge-1.20.1'
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+mixin {
+    add sourceSets.main, 'connectorfix.refmap.json'
+    config 'connectorfix.mixins.json'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    manifest {
+        attributes(
+            'Specification-Title': 'connectorfix',
+            'Specification-Vendor': 'ReversTeam',
+            'Specification-Version': '1',
+            'Implementation-Title': 'connectorfix',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'ReversTeam',
+            'MixinConfigs': 'connectorfix.mixins.json'
+        )
+    }
+    finalizedBy 'reobfJar'
+}
