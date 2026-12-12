@@ -7,7 +7,7 @@ group = 'net.reversteam.connectorfix'
 version = '1.0.0'
 
 base {
-    archivesName = 'connectorfix-forge-1.20.1'
+    archivesName = 'reconnected-forge-1.20.1'
 }
 
 repositories {
@@ -48,10 +48,10 @@ processResources {
 jar {
     manifest {
         attributes(
-            'Specification-Title': 'connectorfix',
+            'Specification-Title': 'Reconnected',
             'Specification-Vendor': 'ReversTeam',
             'Specification-Version': '1',
-            'Implementation-Title': 'connectorfix',
+            'Implementation-Title': 'Reconnected',
             'Implementation-Version': project.version,
             'Implementation-Vendor': 'ReversTeam',
             'MixinConfigs': 'connectorfix.mixins.json'
