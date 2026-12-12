@@ -3,10 +3,10 @@ loaderVersion="[47,)"
 license="MIT"
 
 [[mods]]
-modId="connectorfix"
+modId="reconnected"
 version="${version}"
-displayName="Connector Fix"
-authors="ReversTeam"
+displayName="Reconnected"
+authors="Newlumberjack & ReversTeam"
 description='''Corrects recipe steralization inside of the connector mod! (hopefully)'''
 
 [[dependencies.connectorfix]]

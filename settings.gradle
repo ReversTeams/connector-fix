@@ -16,4 +16,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'connectorfix'
+rootProject.name = 'reconnected'
